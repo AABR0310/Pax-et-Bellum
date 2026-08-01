@@ -7,23 +7,39 @@ def frUpdate():
 
 def simUpdate(day,world):
     if day % 1 == 0:
-        print(f"day {day}")
+        pass
     if day % 7 == 0:
         for x in world.values():
             x.grain_prod()
             x.pop_growth()
-        print("weekly update")
     if day % 30 == 0:
         for x in world.values():
             x.display_info()
-        print("Monthly Update")
 
 def timeTrack(day,varTime):
     if time.time() >= varTime:
         day += 1
-        varTime += 1.0
+        varTime += 0
         nday = True
         return(day,varTime,nday)
     else:
         nday = False
         return(day,varTime,nday)
+
+def toDate(disDay,disMonth,disYear):
+    disDay += 1
+    if disDay > 30:
+        disMonth += 1
+        disDay = 1
+    if disMonth > 12:
+        disYear += 1
+        disDay = 1
+        disMonth = 1
+    if disYear == 0:
+        disYear += 1
+    if disYear >= 0:
+        print(f"{disDay}/{disMonth}/{disYear}AD")
+    else:
+        y = disYear * -1
+        print(f"{disDay}/{disMonth}/{y}BC")
+    return disDay,disMonth,disYear
